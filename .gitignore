@@ -1,0 +1,29 @@
+# Uploads
+public/uploads/logos/*
+public/uploads/attachments/*
+public/uploads/favicons/*
+!public/uploads/logos/.gitkeep
+!public/uploads/attachments/.gitkeep
+!public/uploads/favicons/.gitkeep
+
+# Storage
+storage/logs/*
+storage/cache/*
+storage/sessions/*
+!storage/logs/.gitkeep
+!storage/cache/.gitkeep
+!storage/sessions/.gitkeep
+
+# Config local
+config/config.local.php
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Install (remover após instalação)
+# public/install.php
