@@ -48,7 +48,7 @@
                     <th>Nome</th>
                     <th>Organização</th>
                     <th>Telefone</th>
-                    <th style="width:100px">Opções</th>
+                    <th style="width:100px;text-align:center">Opções</th>
                 </tr>
             </thead>
         <tbody>
@@ -67,9 +67,9 @@
                     <?php endif; ?>
                 </td>
                 <td><?= e($c->phone ?? '') ?></td>
-                <td>
-                    <div class="dropdown">
-                        <button class="btn btn-outline btn-sm" onclick="this.parentElement.querySelector('.dropdown-menu').classList.toggle('show')">
+                <td style="text-align:center">
+                    <div class="dropdown" style="display:inline-block">
+                        <button class="btn btn-outline btn-sm" onclick="toggleDropdown(this)">
                             Mais <i class="fas fa-chevron-down" style="font-size:9px"></i>
                         </button>
                         <div class="dropdown-menu dropdown-menu-right">
@@ -99,6 +99,12 @@ document.addEventListener('click', function(e) {
         document.querySelectorAll('.dropdown-menu.show').forEach(function(m) { m.classList.remove('show'); });
     }
 });
+function toggleDropdown(btn) {
+    var menu = btn.parentElement.querySelector('.dropdown-menu');
+    var isOpen = menu.classList.contains('show');
+    document.querySelectorAll('.dropdown-menu.show').forEach(function(m) { m.classList.remove('show'); });
+    if (!isOpen) menu.classList.add('show');
+}
 
 // Hours Report Modal
 var hoursClientId = 0;
